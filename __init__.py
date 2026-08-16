@@ -1,6 +1,11 @@
 import bpy, random, pickle, typing, gzip, traceback, threading
 import blf
-from . import XInput, icons
+import sys
+if sys.platform.startswith('linux') or sys.platform == 'darwin':
+    from . import SDLInput as XInput
+else:
+    from . import XInput
+from . import icons
 #from importlib import reload
 from bpy.utils import register_class, unregister_class
 from bpy.props import *
@@ -13,7 +18,7 @@ from .utils import *
 
 bl_info = {
     "name": "Universal Remote",
-    "description": "Route your control inputs to anything in Blender!",
+    "description": "Single line explaining what this script exactly does.",
     "author": "hisanimations",
     "version": (1, 0),
     "blender": (4, 0, 0),
